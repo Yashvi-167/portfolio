@@ -1,11 +1,27 @@
 "use client";
 
-import { ReactLenis } from '@studio-freight/react-lenis';
+import { useEffect } from "react";
+import Lenis from "lenis";
 
-export default function SmoothScroll({ children }: { children: React.ReactNode }) {
-  return (
-    <ReactLenis root options={{ lerp: 0.05, duration: 1.5, smoothWheel: true }}>
-      {children as any}
-    </ReactLenis>
-  );
+export default function SmoothScroll({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  useEffect(() => {
+    const lenis = new Lenis({
+      autoRaf: true,
+      lerp: 0.1,
+      smoothWheel: true,
+      wheelMultiplier: 1.05,
+      touchMultiplier: 1.2,
+      anchors: true,
+    });
+
+    return () => {
+      lenis.destroy();
+    };
+  }, []);
+
+  return <>{children}</>;
 }

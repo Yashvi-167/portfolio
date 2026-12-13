@@ -326,9 +326,23 @@ export default function TechSphere3D({
 }) {
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme !== "light";
+  const [inView, setInView] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: "200px" }
+    );
+    if (containerRef.current) observer.observe(containerRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <div className="relative w-full h-[380px] sm:h-[440px] lg:h-[500px] cyber-card rounded-3xl overflow-hidden select-none">
+    <div
+      ref={containerRef}
+      className="relative w-full h-[380px] sm:h-[440px] lg:h-[500px] cyber-card rounded-3xl overflow-hidden select-none"
+    >
       <div className="pointer-events-none absolute top-4 left-5 z-10 flex items-center gap-2 font-mono text-xs text-cyan-600 dark:text-cyan-400">
         <span className="h-2 w-2 rounded-full bg-cyan-400 animate-pulse" />
         <span>3D TECH CONSTELLATION</span>
@@ -343,7 +357,8 @@ export default function TechSphere3D({
       </div>
 
       <Canvas
-        dpr={[1, 1.75]}
+        frameloop={inView ? "always" : "never"}
+        dpr={[1, 1.5]}
         camera={{ position: [0, 0, 6.4], fov: 46 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         className="cursor-grab active:cursor-grabbing"

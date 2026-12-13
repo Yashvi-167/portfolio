@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight, Mail, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import Hero3DCanvas from "@/components/3d/Hero3DCanvas";
@@ -8,10 +8,6 @@ import Hero3DCanvas from "@/components/3d/Hero3DCanvas";
 export default function Hero() {
   const [text, setText] = useState("");
   const fullText = "Building scalable web apps & intelligent 3D experiences.";
-
-  const { scrollY } = useScroll();
-  const yContent = useTransform(scrollY, [0, 700], [0, 80]);
-  const opacityContent = useTransform(scrollY, [0, 550], [1, 0.15]);
 
   useEffect(() => {
     let i = 0;
@@ -28,10 +24,7 @@ export default function Hero() {
       {/* Subtle cyber grid overlay */}
       <div className="absolute inset-0 cyber-grid-bg opacity-40 dark:opacity-50 pointer-events-none [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)]" />
 
-      <motion.div
-        style={{ y: yContent, opacity: opacityContent }}
-        className="container mx-auto px-6 max-w-6xl relative z-10"
-      >
+      <div className="container mx-auto px-6 max-w-6xl relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left Column: Typography & CTA */}
           <div className="lg:col-span-7 text-center lg:text-left">
@@ -139,7 +132,7 @@ export default function Hero() {
             <Hero3DCanvas />
           </motion.div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

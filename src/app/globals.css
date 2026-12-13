@@ -33,7 +33,20 @@
     @apply border-[var(--muted)];
   }
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
   }
   body {
     @apply bg-[var(--background)] text-[var(--foreground)] antialiased transition-colors duration-300 selection:bg-cyan-500/30 selection:text-cyan-200;
@@ -41,14 +54,14 @@
   }
 }
 
-/* Custom Cyber / Space Utilities */
+/* Custom Cyber / Space Utilities (GPU-friendly blur levels for 60fps scrolling) */
 @layer utilities {
   .glass {
-    @apply bg-white/70 dark:bg-[#0b0724]/60 backdrop-blur-xl border border-slate-200/80 dark:border-cyan-500/15 shadow-[0_8px_32px_0_rgba(15,23,42,0.08)] dark:shadow-[0_8px_32px_0_rgba(6,182,212,0.12)];
+    @apply bg-white/85 dark:bg-[#0b0724]/82 backdrop-blur-md border border-slate-200/80 dark:border-cyan-500/20 shadow-[0_8px_28px_0_rgba(15,23,42,0.08)] dark:shadow-[0_8px_28px_0_rgba(6,182,212,0.12)];
   }
 
   .cyber-card {
-    @apply bg-white/75 dark:bg-[#09051d]/75 backdrop-blur-xl border border-slate-200/90 dark:border-white/10 shadow-[0_10px_40px_-10px_rgba(2,132,199,0.15)] dark:shadow-[0_10px_40px_-10px_rgba(6,182,212,0.18)] hover:border-cyan-500/50 dark:hover:border-cyan-400/40 transition-all duration-300;
+    @apply bg-white/90 dark:bg-[#09051d]/88 backdrop-blur-sm border border-slate-200/90 dark:border-white/10 shadow-[0_10px_32px_-10px_rgba(2,132,199,0.12)] dark:shadow-[0_10px_32px_-10px_rgba(6,182,212,0.15)] hover:border-cyan-500/50 dark:hover:border-cyan-400/45 transition-colors duration-200;
   }
 
   .glow-text {

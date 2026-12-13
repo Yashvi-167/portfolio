@@ -5,10 +5,18 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { useTheme } from "next-themes";
 
-function StarField({ isDark, isMobile }: { isDark: boolean; isMobile: boolean }) {
+function StarField({
+  isDark,
+  isMobile,
+  scrollYRef,
+}: {
+  isDark: boolean;
+  isMobile: boolean;
+  scrollYRef: React.MutableRefObject<number>;
+}) {
   const pointsRef = useRef<THREE.Points>(null);
   const ringRef = useRef<THREE.Mesh>(null);
-  const count = isMobile ? 750 : 1800;
+  const count = isMobile ? 550 : 1100;
 
   const { positions, colors } = useMemo(() => {
     const pos = new Float32Array(count * 3);
@@ -47,23 +55,28 @@ function StarField({ isDark, isMobile }: { isDark: boolean; isMobile: boolean })
   }, [count, isDark]);
 
   useFrame((state, delta) => {
-    const scrollRatio = typeof window !== "undefined" ? window.scrollY * 0.0006 : 0;
+    const dt = Math.min(delta, 0.05);
+    const scrollRatio = scrollYRef.current * 0.0005;
     if (pointsRef.current) {
-      pointsRef.current.rotation.y += delta * 0.03;
+      pointsRef.current.rotation.y += dt * 0.028;
       pointsRef.current.rotation.x = THREE.MathUtils.lerp(
         pointsRef.current.rotation.x,
-        state.pointer.y * 0.12 + scrollRatio * 0.35,
-        0.04
+        state.pointer.y * 0.1 + scrollRatio * 0.3,
+        0.05
       );
       pointsRef.current.rotation.z = THREE.MathUtils.lerp(
         pointsRef.current.rotation.z,
-        -state.pointer.x * 0.12,
-        0.04
+        -state.pointer.x * 0.1,
+        0.05
       );
     }
     if (ringRef.current) {
-      ringRef.current.rotation.z += delta * 0.05;
-      ringRef.current.position.y = -3.2 + scrollRatio * 0.8;
+      ringRef.current.rotation.z += dt * 0.04;
+      ringRef.current.position.y = THREE.MathUtils.lerp(
+        ringRef.current.position.y,
+        -3.2 + scrollRatio * 0.7,
+        0.08
+      );
     }
   });
 
@@ -75,7 +88,7 @@ function StarField({ isDark, isMobile }: { isDark: boolean; isMobile: boolean })
           <bufferAttribute attach="attributes-color" args={[colors, 3]} />
         </bufferGeometry>
         <pointsMaterial
-          size={isMobile ? 0.055 : 0.045}
+          size={isMobile ? 0.06 : 0.05}
           vertexColors
           transparent
           opacity={isDark ? 0.85 : 0.45}
@@ -86,7 +99,7 @@ function StarField({ isDark, isMobile }: { isDark: boolean; isMobile: boolean })
       </points>
 
       <mesh ref={ringRef} rotation={[Math.PI / 2.4, 0.2, 0]} position={[0, -3.2, -9]}>
-        <torusGeometry args={[7.5, 0.015, 8, 96]} />
+        <torusGeometry args={[7.5, 0.015, 8, 80]} />
         <meshBasicMaterial
           color={isDark ? "#22d3ee" : "#0284c7"}
           transparent
@@ -101,13 +114,22 @@ export default function SpaceBackground() {
   const { resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const scrollYRef = useRef(0);
 
   useEffect(() => {
     setMounted(true);
     const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    const onScroll = () => {
+      scrollYRef.current = window.scrollY;
+    };
     checkMobile();
+    onScroll();
     window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("resize", checkMobile);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   if (!mounted) return null;
@@ -127,11 +149,11 @@ export default function SpaceBackground() {
         }`}
       />
       <Canvas
-        dpr={[1, 1.5]}
+        dpr={1}
         camera={{ position: [0, 0, 5], fov: 60 }}
         gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
       >
-        <StarField isDark={isDark} isMobile={isMobile} />
+        <StarField isDark={isDark} isMobile={isMobile} scrollYRef={scrollYRef} />
       </Canvas>
     </div>
   );

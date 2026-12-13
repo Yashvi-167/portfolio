@@ -202,18 +202,33 @@ function CyberCore({ isDark, isMobile }: { isDark: boolean; isMobile: boolean })
 export default function Hero3DScene() {
   const { resolvedTheme } = useTheme();
   const [isMobile, setIsMobile] = useState(false);
+  const [inView, setInView] = useState(true);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 768);
     check();
     window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: "200px" }
+    );
+    if (containerRef.current) observer.observe(containerRef.current);
+
+    return () => {
+      window.removeEventListener("resize", check);
+      observer.disconnect();
+    };
   }, []);
 
   const isDark = resolvedTheme !== "light";
 
   return (
-    <div className="relative w-full h-[360px] sm:h-[430px] lg:h-[520px] select-none">
+    <div
+      ref={containerRef}
+      className="relative w-full h-[360px] sm:h-[430px] lg:h-[520px] select-none"
+    >
       {/* Subtle Holographic Pedestal Glow */}
       <div className="absolute inset-8 rounded-full bg-gradient-to-tr from-cyan-500/20 via-blue-500/10 to-purple-500/20 blur-3xl pointer-events-none" />
 
@@ -227,7 +242,8 @@ export default function Hero3DScene() {
       </div>
 
       <Canvas
-        dpr={[1, 1.75]}
+        frameloop={inView ? "always" : "never"}
+        dpr={[1, 1.5]}
         camera={{ position: [0, 0, 6.2], fov: 45 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         className="cursor-grab active:cursor-grabbing"
