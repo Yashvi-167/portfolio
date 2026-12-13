@@ -164,7 +164,18 @@ export default function Projects() {
                     <span className="text-xs font-mono font-semibold text-sky-800 dark:text-cyan-300 bg-sky-100 dark:bg-cyan-500/10 border border-sky-200 dark:border-cyan-500/20 px-3 py-1 rounded-full">
                       {project.category}
                     </span>
-                    <div className="flex gap-2.5">
+                    <div className="flex items-center gap-2">
+                      {project.live !== project.github && (
+                        <a
+                          href={project.live}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-white bg-gradient-to-r from-sky-600 to-purple-600 dark:from-cyan-500 dark:to-purple-600 px-3 py-1.5 rounded-full hover:opacity-90 transition-opacity"
+                        >
+                          <span>Live</span>
+                          <ExternalLink size={12} />
+                        </a>
+                      )}
                       <a
                         href={project.github}
                         target="_blank"
