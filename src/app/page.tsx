@@ -16,10 +16,16 @@ export default function Home() {
       <Projects />
       <Experience />
       <Contact />
-      
-      <footer className="py-8 text-center text-foreground/50 text-sm border-t border-foreground/5">
-        <p>Designed and Built by Yashvi.</p>
-        <p className="mt-1 font-mono">&copy; {new Date().getFullYear()} All rights reserved.</p>
+
+      <footer className="py-10 text-center text-foreground/55 text-sm border-t border-foreground/10 glass">
+        <p className="font-medium">
+          Designed &amp; Engineered in 3D by{" "}
+          <span className="glow-text font-bold">Yashvi</span>.
+        </p>
+        <p className="mt-1.5 font-mono text-xs text-foreground/45">
+          Next.js &bull; Three.js &bull; Framer Motion &bull; &copy;{" "}
+          {new Date().getFullYear()}
+        </p>
       </footer>
     </main>
   );

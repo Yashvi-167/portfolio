@@ -1,87 +1,149 @@
 "use client";
 
-import { useState, useEffect } from 'react';
-import { useTheme } from 'next-themes';
-import { Moon, Sun, Menu, X } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useEffect } from "react";
+import { useTheme } from "next-themes";
+import { Moon, Sun, Menu, X } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function Navbar() {
   const [mounted, setMounted] = useState(false);
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     setMounted(true);
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 36);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Tech Stack', href: '#tech' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Contact', href: '#contact' },
+    { name: "About", href: "#about" },
+    { name: "Tech Stack", href: "#tech" },
+    { name: "Projects", href: "#projects" },
+    { name: "Experience", href: "#experience" },
+    { name: "Contact", href: "#contact" },
   ];
 
-  if (!mounted) return null;
+  const isDark = !mounted || resolvedTheme !== "light";
 
   return (
-    <header className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? 'glass py-4 shadow-sm' : 'bg-transparent py-6'}`}>
-      <div className="container mx-auto px-6 max-w-6xl flex justify-between items-center">
-        <a href="#" className="text-2xl font-bold tracking-tighter">Yashvi.</a>
-        
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8">
-          <nav className="flex gap-6">
-            {navLinks.map((link) => (
-              <a key={link.name} href={link.href} className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors">
-                {link.name}
-              </a>
-            ))}
-          </nav>
-          
-          <button 
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            className="p-2 rounded-full hover:bg-foreground/10 transition-colors"
-            aria-label="Toggle theme"
+    <header
+      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+        scrolled
+          ? "py-3"
+          : "py-5"
+      }`}
+    >
+      <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
+        <div
+          className={`flex justify-between items-center rounded-2xl px-5 py-3 transition-all duration-300 ${
+            scrolled
+              ? "glass shadow-lg"
+              : "bg-transparent border border-transparent"
+          }`}
+        >
+          <a
+            href="#"
+            className="text-xl sm:text-2xl font-bold tracking-tighter flex items-center gap-2"
           >
-            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-        </div>
+            <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-tr from-cyan-400 to-purple-500 shadow-[0_0_12px_rgba(34,211,238,0.8)]" />
+            <span className="glow-text">Yashvi.</span>
+          </a>
 
-        {/* Mobile Toggle */}
-        <div className="md:hidden flex items-center gap-4">
-          <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} className="p-2">
-            {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
-          </button>
-          <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="p-2">
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          {/* Desktop Nav */}
+          <div className="hidden md:flex items-center gap-7">
+            <nav className="flex gap-6">
+              {navLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className="text-sm font-medium text-foreground/75 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors relative group"
+                >
+                  {link.name}
+                  <span className="absolute -bottom-1 left-0 w-0 h-[1.5px] bg-gradient-to-r from-cyan-400 to-purple-500 group-hover:w-full transition-all duration-300" />
+                </a>
+              ))}
+            </nav>
+
+            <div className="flex items-center gap-2 pl-2 border-l border-foreground/10">
+              <a
+                href="https://github.com/Yashvi-167"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub Profile"
+                className="p-2 rounded-full hover:bg-foreground/10 text-foreground/80 hover:text-cyan-400 transition-colors"
+              >
+                <FaGithub size={18} />
+              </a>
+
+              <button
+                onClick={() => setTheme(isDark ? "light" : "dark")}
+                className="p-2 rounded-full hover:bg-foreground/10 text-foreground/80 hover:text-cyan-400 transition-colors cursor-pointer"
+                aria-label="Toggle theme"
+              >
+                {mounted ? (
+                  isDark ? <Sun size={18} /> : <Moon size={18} />
+                ) : (
+                  <Sun size={18} />
+                )}
+              </button>
+            </div>
+          </div>
+
+          {/* Mobile Toggle */}
+          <div className="md:hidden flex items-center gap-2">
+            <button
+              onClick={() => setTheme(isDark ? "light" : "dark")}
+              className="p-2 rounded-full hover:bg-foreground/10"
+              aria-label="Toggle theme"
+            >
+              {mounted ? (
+                isDark ? <Sun size={19} /> : <Moon size={19} />
+              ) : (
+                <Sun size={19} />
+              )}
+            </button>
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="p-2 rounded-full hover:bg-foreground/10"
+              aria-label="Toggle menu"
+            >
+              {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Mobile Menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
-          <motion.div 
-            initial={{ opacity: 0, y: -20 }}
+          <motion.div
+            initial={{ opacity: 0, y: -14 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-0 w-full glass flex flex-col py-6 px-6 md:hidden gap-6 border-b"
+            exit={{ opacity: 0, y: -14 }}
+            className="mx-4 mt-2 rounded-2xl glass flex flex-col py-5 px-6 md:hidden gap-4"
           >
             {navLinks.map((link) => (
-              <a 
-                key={link.name} 
-                href={link.href} 
+              <a
+                key={link.name}
+                href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-lg font-medium"
+                className="text-base font-medium hover:text-cyan-400 transition-colors"
               >
                 {link.name}
               </a>
             ))}
+            <a
+              href="https://github.com/Yashvi-167"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-2 text-sm font-mono text-cyan-500 pt-2 border-t border-foreground/10"
+            >
+              <FaGithub size={16} /> github.com/Yashvi-167
+            </a>
           </motion.div>
         )}
       </AnimatePresence>

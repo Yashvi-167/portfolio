@@ -6,23 +6,25 @@
   --color-primary: var(--primary);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   :root {
-    --background: #ffffff;
+    --background: #f8fafc;
     --foreground: #09090b;
-    --primary: #18181b;
-    --muted: #f4f4f5;
-    --accent: #2563eb;
+    --primary: #0f172a;
+    --muted: #e2e8f0;
+    --accent: #0284c7;
   }
-  
+
   .dark {
-    --background: #000000;
-    --foreground: #ededed;
+    --background: #030014;
+    --foreground: #f1f5f9;
     --primary: #fafafa;
-    --muted: #27272a;
-    --accent: #3b82f6;
+    --muted: #1e1b4b;
+    --accent: #06b6d4;
   }
 }
 
@@ -30,18 +32,33 @@
   * {
     @apply border-[var(--muted)];
   }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
-    @apply bg-[var(--background)] text-[var(--foreground)] antialiased transition-colors duration-300;
+    @apply bg-[var(--background)] text-[var(--foreground)] antialiased transition-colors duration-300 selection:bg-cyan-500/30 selection:text-cyan-200;
+    overflow-x: hidden;
   }
 }
 
-/* Custom Utilities for glass and glow */
+/* Custom Cyber / Space Utilities */
 @layer utilities {
   .glass {
-    @apply bg-white/5 dark:bg-black/20 backdrop-blur-xl border border-white/20 dark:border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.1)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.3)];
+    @apply bg-white/70 dark:bg-[#0b0724]/60 backdrop-blur-xl border border-slate-200/80 dark:border-cyan-500/15 shadow-[0_8px_32px_0_rgba(15,23,42,0.08)] dark:shadow-[0_8px_32px_0_rgba(6,182,212,0.12)];
   }
-  
+
+  .cyber-card {
+    @apply bg-white/75 dark:bg-[#09051d]/75 backdrop-blur-xl border border-slate-200/90 dark:border-white/10 shadow-[0_10px_40px_-10px_rgba(2,132,199,0.15)] dark:shadow-[0_10px_40px_-10px_rgba(6,182,212,0.18)] hover:border-cyan-500/50 dark:hover:border-cyan-400/40 transition-all duration-300;
+  }
+
   .glow-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-500 dark:from-white dark:to-gray-500;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-slate-950 via-blue-700 to-violet-700 dark:from-white dark:via-cyan-300 dark:to-purple-400;
+  }
+
+  .cyber-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(6, 182, 212, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(6, 182, 212, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
 }
