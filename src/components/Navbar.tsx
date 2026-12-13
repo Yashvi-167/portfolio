@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useTheme } from "next-themes";
 import { Moon, Sun, Menu, X } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function Navbar() {
@@ -79,6 +79,16 @@ export default function Navbar() {
                 <FaGithub size={18} />
               </a>
 
+              <a
+                href="https://www.linkedin.com/in/yashvi-shingala1286b3a0/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn Profile"
+                className="p-2 rounded-full hover:bg-foreground/10 text-foreground/80 hover:text-blue-400 transition-colors"
+              >
+                <FaLinkedin size={18} />
+              </a>
+
               <button
                 onClick={() => setTheme(isDark ? "light" : "dark")}
                 className="p-2 rounded-full hover:bg-foreground/10 text-foreground/80 hover:text-cyan-400 transition-colors cursor-pointer"
@@ -136,14 +146,24 @@ export default function Navbar() {
                 {link.name}
               </a>
             ))}
-            <a
-              href="https://github.com/Yashvi-167"
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 text-sm font-mono text-cyan-500 pt-2 border-t border-foreground/10"
-            >
-              <FaGithub size={16} /> github.com/Yashvi-167
-            </a>
+            <div className="flex flex-col gap-3 pt-2 border-t border-foreground/10">
+              <a
+                href="https://github.com/Yashvi-167"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2 text-sm font-mono text-cyan-500"
+              >
+                <FaGithub size={16} /> github.com/Yashvi-167
+              </a>
+              <a
+                href="https://www.linkedin.com/in/yashvi-shingala1286b3a0/"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2 text-sm font-mono text-blue-400"
+              >
+                <FaLinkedin size={16} /> LinkedIn Profile
+              </a>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

@@ -7,6 +7,19 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+    );
+    window.location.href = `mailto:yashvishingala167@gmail.com?subject=${subject}&body=${body}`;
+    setSubmitted(true);
+  };
 
   return (
     <section id="contact" className="py-24 relative overflow-hidden">
@@ -36,18 +49,18 @@ export default function Contact() {
             className="flex flex-col gap-6 justify-center"
           >
             <a
-              href="mailto:hello@yashvi.dev"
+              href="mailto:yashvishingala167@gmail.com"
               className="cyber-card p-6 rounded-2xl flex items-center gap-4 group"
             >
-              <div className="p-4 bg-cyan-500/10 text-cyan-400 rounded-xl group-hover:scale-110 transition-transform border border-cyan-500/20">
+              <div className="p-4 bg-cyan-500/10 text-cyan-400 rounded-xl group-hover:scale-110 transition-transform border border-cyan-500/20 shrink-0">
                 <Mail size={24} />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h4 className="text-xs font-mono text-foreground/55 uppercase tracking-wider font-semibold">
                   Email
                 </h4>
-                <span className="text-lg font-medium group-hover:text-cyan-400 transition-colors">
-                  hello@yashvi.dev
+                <span className="text-base sm:text-lg font-medium group-hover:text-cyan-400 transition-colors break-all">
+                  yashvishingala167@gmail.com
                 </span>
               </div>
             </a>
@@ -58,34 +71,34 @@ export default function Contact() {
               rel="noreferrer"
               className="cyber-card p-6 rounded-2xl flex items-center gap-4 group"
             >
-              <div className="p-4 bg-purple-500/10 text-purple-400 rounded-xl group-hover:scale-110 transition-transform border border-purple-500/20">
+              <div className="p-4 bg-purple-500/10 text-purple-400 rounded-xl group-hover:scale-110 transition-transform border border-purple-500/20 shrink-0">
                 <FaGithub size={24} />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h4 className="text-xs font-mono text-foreground/55 uppercase tracking-wider font-semibold">
                   GitHub
                 </h4>
-                <span className="text-lg font-medium group-hover:text-purple-400 transition-colors">
+                <span className="text-base sm:text-lg font-medium group-hover:text-purple-400 transition-colors break-all">
                   github.com/Yashvi-167
                 </span>
               </div>
             </a>
 
             <a
-              href="https://linkedin.com/in/yashvi"
+              href="https://www.linkedin.com/in/yashvi-shingala1286b3a0/"
               target="_blank"
               rel="noreferrer"
               className="cyber-card p-6 rounded-2xl flex items-center gap-4 group"
             >
-              <div className="p-4 bg-blue-500/10 text-blue-400 rounded-xl group-hover:scale-110 transition-transform border border-blue-500/20">
+              <div className="p-4 bg-blue-500/10 text-blue-400 rounded-xl group-hover:scale-110 transition-transform border border-blue-500/20 shrink-0">
                 <FaLinkedin size={24} />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h4 className="text-xs font-mono text-foreground/55 uppercase tracking-wider font-semibold">
                   LinkedIn
                 </h4>
-                <span className="text-lg font-medium group-hover:text-blue-400 transition-colors">
-                  linkedin.com/in/yashvi
+                <span className="text-base sm:text-lg font-medium group-hover:text-blue-400 transition-colors break-all">
+                  linkedin.com/in/yashvi-shingala1286b3a0
                 </span>
               </div>
             </a>
@@ -96,10 +109,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             className="cyber-card p-8 rounded-3xl flex flex-col gap-5"
-            onSubmit={(e) => {
-              e.preventDefault();
-              setSubmitted(true);
-            }}
+            onSubmit={handleSubmit}
           >
             <h3 className="text-2xl font-bold mb-1">Send a Message</h3>
 
@@ -113,6 +123,8 @@ export default function Contact() {
               <input
                 type="text"
                 id="name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
                 required
                 className="w-full bg-background/50 border border-foreground/15 rounded-xl px-4 py-3 focus:outline-none focus:border-cyan-400 transition-colors"
                 placeholder="Alex Morgan"
@@ -129,6 +141,8 @@ export default function Contact() {
               <input
                 type="email"
                 id="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 required
                 className="w-full bg-background/50 border border-foreground/15 rounded-xl px-4 py-3 focus:outline-none focus:border-cyan-400 transition-colors"
                 placeholder="alex@company.com"
@@ -145,6 +159,8 @@ export default function Contact() {
               <textarea
                 id="message"
                 rows={4}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
                 required
                 className="w-full bg-background/50 border border-foreground/15 rounded-xl px-4 py-3 focus:outline-none focus:border-cyan-400 transition-colors resize-none"
                 placeholder="Hello Yashvi, I'd love to connect about..."

@@ -17,10 +17,11 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Yashvi | Full Stack Developer & 3D Web Engineer",
+  title: "Yashvi Shingala | Full Stack Developer & 3D Web Engineer",
   description:
-    "Computer Engineering student and Full Stack Developer building scalable web applications, AI/ML tools, and interactive 3D digital experiences.",
+    "Yashvi Shingala — Computer Engineering student and Full Stack Developer building scalable web applications, AI/ML tools, and interactive 3D digital experiences.",
   keywords: [
+    "Yashvi Shingala",
     "Yashvi",
     "Full Stack Developer",
     "Computer Engineering",
