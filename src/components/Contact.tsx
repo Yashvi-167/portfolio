@@ -30,13 +30,13 @@ export default function Contact() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <span className="font-mono text-xs tracking-widest uppercase text-cyan-500 block mb-2">
+          <span className="font-mono text-xs font-semibold tracking-widest uppercase text-sky-700 dark:text-cyan-400 block mb-2">
             05 // CONNECT
           </span>
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">
             Get In <span className="glow-text">Touch</span>
           </h2>
-          <p className="text-foreground/65 max-w-2xl mx-auto">
+          <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
             Open to internships, full-stack roles, and exciting AI/3D collaborations. Drop a message and let&apos;s build something extraordinary!
           </p>
         </motion.div>
@@ -52,14 +52,14 @@ export default function Contact() {
               href="mailto:yashvishingala167@gmail.com"
               className="cyber-card p-6 rounded-2xl flex items-center gap-4 group"
             >
-              <div className="p-4 bg-cyan-500/10 text-cyan-400 rounded-xl group-hover:scale-110 transition-transform border border-cyan-500/20 shrink-0">
+              <div className="p-4 bg-sky-100 dark:bg-cyan-500/10 text-sky-700 dark:text-cyan-400 rounded-xl group-hover:scale-110 transition-transform border border-sky-200 dark:border-cyan-500/20 shrink-0">
                 <Mail size={24} />
               </div>
               <div className="min-w-0">
-                <h4 className="text-xs font-mono text-foreground/55 uppercase tracking-wider font-semibold">
+                <h4 className="text-xs font-mono text-slate-600 dark:text-slate-400 uppercase tracking-wider font-semibold">
                   Email
                 </h4>
-                <span className="text-base sm:text-lg font-medium group-hover:text-cyan-400 transition-colors break-all">
+                <span className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white group-hover:text-sky-700 dark:group-hover:text-cyan-400 transition-colors break-all">
                   yashvishingala167@gmail.com
                 </span>
               </div>
@@ -71,14 +71,14 @@ export default function Contact() {
               rel="noreferrer"
               className="cyber-card p-6 rounded-2xl flex items-center gap-4 group"
             >
-              <div className="p-4 bg-purple-500/10 text-purple-400 rounded-xl group-hover:scale-110 transition-transform border border-purple-500/20 shrink-0">
+              <div className="p-4 bg-purple-100 dark:bg-purple-500/10 text-purple-700 dark:text-purple-400 rounded-xl group-hover:scale-110 transition-transform border border-purple-200 dark:border-purple-500/20 shrink-0">
                 <FaGithub size={24} />
               </div>
               <div className="min-w-0">
-                <h4 className="text-xs font-mono text-foreground/55 uppercase tracking-wider font-semibold">
+                <h4 className="text-xs font-mono text-slate-600 dark:text-slate-400 uppercase tracking-wider font-semibold">
                   GitHub
                 </h4>
-                <span className="text-base sm:text-lg font-medium group-hover:text-purple-400 transition-colors break-all">
+                <span className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white group-hover:text-purple-700 dark:group-hover:text-purple-400 transition-colors break-all">
                   github.com/Yashvi-167
                 </span>
               </div>
@@ -90,14 +90,14 @@ export default function Contact() {
               rel="noreferrer"
               className="cyber-card p-6 rounded-2xl flex items-center gap-4 group"
             >
-              <div className="p-4 bg-blue-500/10 text-blue-400 rounded-xl group-hover:scale-110 transition-transform border border-blue-500/20 shrink-0">
+              <div className="p-4 bg-blue-100 dark:bg-blue-500/10 text-blue-700 dark:text-blue-400 rounded-xl group-hover:scale-110 transition-transform border border-blue-200 dark:border-blue-500/20 shrink-0">
                 <FaLinkedin size={24} />
               </div>
               <div className="min-w-0">
-                <h4 className="text-xs font-mono text-foreground/55 uppercase tracking-wider font-semibold">
+                <h4 className="text-xs font-mono text-slate-600 dark:text-slate-400 uppercase tracking-wider font-semibold">
                   LinkedIn
                 </h4>
-                <span className="text-base sm:text-lg font-medium group-hover:text-blue-400 transition-colors break-all">
+                <span className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors break-all">
                   linkedin.com/in/yashvi-shingala1286b3a0
                 </span>
               </div>
@@ -111,12 +111,14 @@ export default function Contact() {
             className="cyber-card p-8 rounded-3xl flex flex-col gap-5"
             onSubmit={handleSubmit}
           >
-            <h3 className="text-2xl font-bold mb-1">Send a Message</h3>
+            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-1">
+              Send a Message
+            </h3>
 
             <div className="flex flex-col gap-2">
               <label
                 htmlFor="name"
-                className="text-xs font-mono uppercase tracking-wider text-foreground/70"
+                className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
               >
                 Name
               </label>
@@ -126,7 +128,7 @@ export default function Contact() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
-                className="w-full bg-background/50 border border-foreground/15 rounded-xl px-4 py-3 focus:outline-none focus:border-cyan-400 transition-colors"
+                className="w-full bg-slate-50 dark:bg-background/50 border border-slate-300 dark:border-white/15 rounded-xl px-4 py-3 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-sky-600 dark:focus:border-cyan-400 transition-colors"
                 placeholder="Alex Morgan"
               />
             </div>
@@ -134,7 +136,7 @@ export default function Contact() {
             <div className="flex flex-col gap-2">
               <label
                 htmlFor="email"
-                className="text-xs font-mono uppercase tracking-wider text-foreground/70"
+                className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
               >
                 Email
               </label>
@@ -144,7 +146,7 @@ export default function Contact() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full bg-background/50 border border-foreground/15 rounded-xl px-4 py-3 focus:outline-none focus:border-cyan-400 transition-colors"
+                className="w-full bg-slate-50 dark:bg-background/50 border border-slate-300 dark:border-white/15 rounded-xl px-4 py-3 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-sky-600 dark:focus:border-cyan-400 transition-colors"
                 placeholder="alex@company.com"
               />
             </div>
@@ -152,7 +154,7 @@ export default function Contact() {
             <div className="flex flex-col gap-2">
               <label
                 htmlFor="message"
-                className="text-xs font-mono uppercase tracking-wider text-foreground/70"
+                className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
               >
                 Message
               </label>
@@ -162,20 +164,20 @@ export default function Contact() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 required
-                className="w-full bg-background/50 border border-foreground/15 rounded-xl px-4 py-3 focus:outline-none focus:border-cyan-400 transition-colors resize-none"
+                className="w-full bg-slate-50 dark:bg-background/50 border border-slate-300 dark:border-white/15 rounded-xl px-4 py-3 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-sky-600 dark:focus:border-cyan-400 transition-colors resize-none"
                 placeholder="Hello Yashvi, I'd love to connect about..."
               />
             </div>
 
             {submitted ? (
-              <div className="mt-2 p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center gap-2 text-sm font-medium">
+              <div className="mt-2 p-4 rounded-xl bg-emerald-100 dark:bg-emerald-500/15 border border-emerald-300 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-400 flex items-center gap-2 text-sm font-medium">
                 <CheckCircle2 size={18} />
-                <span>Message received! Thanks for reaching out.</span>
+                <span>Message prepared in your email app! Thanks for reaching out.</span>
               </div>
             ) : (
               <button
                 type="submit"
-                className="mt-2 w-full bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-600 text-white font-bold py-4 rounded-xl hover:opacity-95 transition-all shadow-[0_0_25px_-5px_rgba(6,182,212,0.5)] flex items-center justify-center gap-2 group cursor-pointer"
+                className="mt-2 w-full bg-gradient-to-r from-sky-600 via-blue-600 to-purple-600 dark:from-cyan-500 dark:via-blue-600 dark:to-purple-600 text-white font-bold py-4 rounded-xl hover:opacity-95 transition-all shadow-[0_8px_24px_-4px_rgba(37,99,235,0.45)] dark:shadow-[0_0_25px_-5px_rgba(6,182,212,0.5)] flex items-center justify-center gap-2 group cursor-pointer"
               >
                 Send Transmission{" "}
                 <Send

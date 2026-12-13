@@ -35,10 +35,10 @@ export default function Hero() {
               className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass mb-7 text-xs sm:text-sm font-mono tracking-wide"
             >
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-500 dark:bg-cyan-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-sky-600 dark:bg-cyan-500" />
               </span>
-              <span className="text-foreground/85">
+              <span className="text-slate-800 dark:text-slate-200 font-medium">
                 Computer Engineering &bull; Full Stack Developer
               </span>
             </motion.div>
@@ -57,17 +57,17 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.16 }}
-              className="text-lg sm:text-2xl font-medium text-cyan-600 dark:text-cyan-300/90 mb-5 min-h-[3.5rem] lg:min-h-[2.25rem] font-mono"
+              className="text-lg sm:text-2xl font-semibold text-sky-700 dark:text-cyan-300/90 mb-5 min-h-[3.5rem] lg:min-h-[2.25rem] font-mono"
             >
               {text}
-              <span className="inline-block w-2 h-5 ml-1 bg-cyan-400 align-middle animate-pulse" />
+              <span className="inline-block w-2 h-5 ml-1 bg-sky-600 dark:bg-cyan-400 align-middle animate-pulse" />
             </motion.h2>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.24 }}
-              className="text-base sm:text-lg text-foreground/65 max-w-xl mx-auto lg:mx-0 mb-9 leading-relaxed"
+              className="text-base sm:text-lg text-slate-700 dark:text-slate-300 max-w-xl mx-auto lg:mx-0 mb-9 leading-relaxed"
             >
               I architect production-grade full-stack applications and AI-powered systems, merging clean engineering with interactive 3D web experiences.
             </motion.p>
@@ -80,13 +80,13 @@ export default function Hero() {
             >
               <a
                 href="#projects"
-                className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-600 text-white font-semibold shadow-[0_0_30px_-5px_rgba(6,182,212,0.55)] hover:shadow-[0_0_40px_-2px_rgba(6,182,212,0.75)] hover:scale-[1.03] transition-all flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-sky-600 via-blue-600 to-purple-600 dark:from-cyan-500 dark:via-blue-600 dark:to-purple-600 text-white font-semibold shadow-[0_10px_28px_-5px_rgba(37,99,235,0.45)] dark:shadow-[0_0_30px_-5px_rgba(6,182,212,0.55)] hover:scale-[1.03] transition-all flex items-center justify-center gap-2"
               >
                 View Projects <ArrowRight size={18} />
               </a>
               <a
                 href="#contact"
-                className="w-full sm:w-auto px-8 py-4 cyber-card font-semibold rounded-xl hover:scale-[1.03] transition-all flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-8 py-4 cyber-card text-slate-900 dark:text-white font-semibold rounded-xl hover:scale-[1.03] transition-all flex items-center justify-center gap-2"
               >
                 Contact Me <Mail size={18} />
               </a>
@@ -97,25 +97,25 @@ export default function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.45 }}
-              className="grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 pt-6 border-t border-foreground/10"
+              className="grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 pt-6 border-t border-slate-300 dark:border-white/10"
             >
               <div>
-                <div className="text-xl sm:text-2xl font-bold text-foreground">5+</div>
-                <div className="text-xs font-mono text-foreground/55 uppercase">
+                <div className="text-xl sm:text-2xl font-bold text-slate-950 dark:text-white">6+</div>
+                <div className="text-xs font-mono text-slate-600 dark:text-slate-400 uppercase">
                   Shipped Apps
                 </div>
               </div>
               <div>
-                <div className="text-xl sm:text-2xl font-bold text-cyan-500 flex items-center justify-center lg:justify-start gap-1">
+                <div className="text-xl sm:text-2xl font-bold text-sky-700 dark:text-cyan-400 flex items-center justify-center lg:justify-start gap-1">
                   Veloura <Sparkles size={14} />
                 </div>
-                <div className="text-xs font-mono text-foreground/55 uppercase">
+                <div className="text-xs font-mono text-slate-600 dark:text-slate-400 uppercase">
                   Founder & Dev
                 </div>
               </div>
               <div>
-                <div className="text-xl sm:text-2xl font-bold text-purple-500">AI / ML</div>
-                <div className="text-xs font-mono text-foreground/55 uppercase">
+                <div className="text-xl sm:text-2xl font-bold text-purple-700 dark:text-purple-400">AI / ML</div>
+                <div className="text-xs font-mono text-slate-600 dark:text-slate-400 uppercase">
                   + Full Stack
                 </div>
               </div>

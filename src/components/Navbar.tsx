@@ -49,7 +49,7 @@ export default function Navbar() {
             href="#"
             className="text-xl sm:text-2xl font-bold tracking-tighter flex items-center gap-2"
           >
-            <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-tr from-cyan-400 to-purple-500 shadow-[0_0_12px_rgba(34,211,238,0.8)]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-tr from-blue-600 to-purple-600 dark:from-cyan-400 dark:to-purple-500 shadow-[0_0_12px_rgba(37,99,235,0.55)] dark:shadow-[0_0_12px_rgba(34,211,238,0.8)]" />
             <span className="glow-text">Yashvi.</span>
           </a>
 
@@ -60,21 +60,21 @@ export default function Navbar() {
                 <a
                   key={link.name}
                   href={link.href}
-                  className="text-sm font-medium text-foreground/75 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors relative group"
+                  className="text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-blue-700 dark:hover:text-cyan-400 transition-colors relative group"
                 >
                   {link.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-[1.5px] bg-gradient-to-r from-cyan-400 to-purple-500 group-hover:w-full transition-all duration-300" />
+                  <span className="absolute -bottom-1 left-0 w-0 h-[1.5px] bg-gradient-to-r from-blue-600 to-purple-600 dark:from-cyan-400 dark:to-purple-500 group-hover:w-full transition-all duration-300" />
                 </a>
               ))}
             </nav>
 
-            <div className="flex items-center gap-2 pl-2 border-l border-foreground/10">
+            <div className="flex items-center gap-2 pl-2 border-l border-slate-300 dark:border-white/10">
               <a
                 href="https://github.com/Yashvi-167"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub Profile"
-                className="p-2 rounded-full hover:bg-foreground/10 text-foreground/80 hover:text-cyan-400 transition-colors"
+                className="p-2 rounded-full hover:bg-slate-200/80 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 hover:text-blue-700 dark:hover:text-cyan-400 transition-colors"
               >
                 <FaGithub size={18} />
               </a>
@@ -84,14 +84,14 @@ export default function Navbar() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn Profile"
-                className="p-2 rounded-full hover:bg-foreground/10 text-foreground/80 hover:text-blue-400 transition-colors"
+                className="p-2 rounded-full hover:bg-slate-200/80 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 hover:text-blue-700 dark:hover:text-blue-400 transition-colors"
               >
                 <FaLinkedin size={18} />
               </a>
 
               <button
                 onClick={() => setTheme(isDark ? "light" : "dark")}
-                className="p-2 rounded-full hover:bg-foreground/10 text-foreground/80 hover:text-cyan-400 transition-colors cursor-pointer"
+                className="p-2 rounded-full hover:bg-slate-200/80 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 hover:text-blue-700 dark:hover:text-cyan-400 transition-colors cursor-pointer"
                 aria-label="Toggle theme"
               >
                 {mounted ? (

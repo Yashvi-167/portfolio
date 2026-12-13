@@ -33,6 +33,26 @@ export const TECH_NODES: TechNodeData[] = [
   { name: "Postman", category: "Tools & DevOps", color: "#f97316" },
 ];
 
+function getLightAccent(color: string): string {
+  const lightMap: Record<string, string> = {
+    "#38bdf8": "#0284c7",
+    "#22d3ee": "#0369a1",
+    "#facc15": "#ca8a04",
+    "#60a5fa": "#1d4ed8",
+    "#34d399": "#047857",
+    "#e2e8f0": "#0f172a",
+    "#f472b6": "#be185d",
+    "#4ade80": "#15803d",
+    "#2dd4bf": "#0f766e",
+    "#a855f7": "#6d28d9",
+    "#c084fc": "#7e22ce",
+    "#fb923c": "#c2410c",
+    "#f8fafc": "#0f172a",
+    "#f97316": "#c2410c",
+  };
+  return lightMap[color] ?? color;
+}
+
 function createPillTexture(
   label: string,
   accentColor: string,
@@ -43,6 +63,7 @@ function createPillTexture(
   canvas.width = 320;
   canvas.height = 112;
   const ctx = canvas.getContext("2d");
+  const resolvedAccent = isDark ? accentColor : getLightAccent(accentColor);
 
   if (ctx) {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -68,20 +89,24 @@ function createPillTexture(
     ctx.fillStyle = isHighlighted
       ? isDark
         ? "rgba(6, 182, 212, 0.35)"
-        : "rgba(2, 132, 199, 0.22)"
+        : "rgba(3, 105, 161, 0.16)"
       : isDark
       ? "rgba(9, 5, 32, 0.88)"
-      : "rgba(255, 255, 255, 0.92)";
+      : "rgba(255, 255, 255, 0.98)";
     ctx.fill();
 
-    ctx.lineWidth = isHighlighted ? 5 : 3;
-    ctx.strokeStyle = isHighlighted ? "#22d3ee" : accentColor;
+    ctx.lineWidth = isHighlighted ? 5 : 3.5;
+    ctx.strokeStyle = isHighlighted
+      ? isDark
+        ? "#22d3ee"
+        : "#0369a1"
+      : resolvedAccent;
     ctx.stroke();
 
     // Small status dot
     ctx.beginPath();
     ctx.arc(x + 28, y + h / 2, 7, 0, Math.PI * 2);
-    ctx.fillStyle = accentColor;
+    ctx.fillStyle = resolvedAccent;
     ctx.fill();
 
     // Label text
@@ -237,9 +262,9 @@ function SphereConstellation({
         <mesh>
           <sphereGeometry args={[1.38, 32, 32]} />
           <meshBasicMaterial
-            color={isDark ? "#09051d" : "#e2e8f0"}
+            color={isDark ? "#09051d" : "#dbeafe"}
             transparent
-            opacity={isDark ? 0.65 : 0.45}
+            opacity={isDark ? 0.65 : 0.72}
           />
         </mesh>
 
@@ -247,10 +272,10 @@ function SphereConstellation({
         <mesh ref={coreRef}>
           <icosahedronGeometry args={[1.45, 2]} />
           <meshBasicMaterial
-            color={isDark ? "#22d3ee" : "#0284c7"}
+            color={isDark ? "#22d3ee" : "#0369a1"}
             wireframe
             transparent
-            opacity={isDark ? 0.35 : 0.25}
+            opacity={isDark ? 0.35 : 0.45}
           />
         </mesh>
 
@@ -258,9 +283,9 @@ function SphereConstellation({
         <mesh rotation={[Math.PI / 2.2, 0.15, 0]}>
           <torusGeometry args={[2.55, 0.012, 12, 96]} />
           <meshBasicMaterial
-            color={isDark ? "#a855f7" : "#7c3aed"}
+            color={isDark ? "#a855f7" : "#6d28d9"}
             transparent
-            opacity={0.3}
+            opacity={isDark ? 0.3 : 0.45}
           />
         </mesh>
 
@@ -270,9 +295,9 @@ function SphereConstellation({
             <bufferAttribute attach="attributes-position" args={[linePositions, 3]} />
           </bufferGeometry>
           <lineBasicMaterial
-            color={isDark ? "#22d3ee" : "#0284c7"}
+            color={isDark ? "#22d3ee" : "#0369a1"}
             transparent
-            opacity={isDark ? 0.18 : 0.14}
+            opacity={isDark ? 0.18 : 0.28}
           />
         </lineSegments>
 
@@ -343,12 +368,12 @@ export default function TechSphere3D({
       ref={containerRef}
       className="relative w-full h-[380px] sm:h-[440px] lg:h-[500px] cyber-card rounded-3xl overflow-hidden select-none"
     >
-      <div className="pointer-events-none absolute top-4 left-5 z-10 flex items-center gap-2 font-mono text-xs text-cyan-600 dark:text-cyan-400">
-        <span className="h-2 w-2 rounded-full bg-cyan-400 animate-pulse" />
+      <div className="pointer-events-none absolute top-4 left-5 z-10 flex items-center gap-2 font-mono text-xs font-semibold text-sky-700 dark:text-cyan-400">
+        <span className="h-2 w-2 rounded-full bg-sky-600 dark:bg-cyan-400 animate-pulse" />
         <span>3D TECH CONSTELLATION</span>
       </div>
 
-      <div className="pointer-events-none absolute top-4 right-5 z-10 font-mono text-[11px] text-foreground/55">
+      <div className="pointer-events-none absolute top-4 right-5 z-10 font-mono text-[11px] font-medium text-slate-600 dark:text-slate-400">
         {hoveredTech
           ? `NODE: ${hoveredTech}`
           : activeCategory

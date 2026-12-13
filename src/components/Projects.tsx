@@ -8,13 +8,24 @@ import Tilt from "react-parallax-tilt";
 
 const projects = [
   {
+    title: "Veloura",
+    description:
+      "Production clothing brand storefront and e-commerce experience built from scratch with modern product showcases, responsive checkout, and custom catalog CMS.",
+    tech: ["Next.js", "Tailwind CSS", "E-commerce", "CMS"],
+    category: "Full Stack",
+    highlight: "Live Production Brand • 40% Engagement Lift",
+    accent: "from-sky-600 to-purple-600 dark:from-cyan-400 dark:to-purple-500",
+    github: "https://github.com/Yashvi-167",
+    live: "https://www.thevelouraofficial.in/",
+  },
+  {
     title: "AI Resume Analyzer",
     description:
       "An intelligent platform that parses, scores, and provides actionable feedback on resumes using NLP and machine learning models to help candidates pass ATS systems.",
     tech: ["Next.js", "Python", "FastAPI", "OpenAI", "Tailwind"],
     category: "AI/ML",
     highlight: "ATS Scoring + Instant AI Feedback",
-    accent: "from-cyan-400 to-blue-500",
+    accent: "from-sky-600 to-blue-600 dark:from-cyan-400 dark:to-blue-500",
     github: "https://github.com/Yashvi-167",
     live: "https://github.com/Yashvi-167",
   },
@@ -25,7 +36,7 @@ const projects = [
     tech: ["React", "Node.js", "PostgreSQL", "Express"],
     category: "Full Stack",
     highlight: "Direct Farmer-to-Buyer Marketplace",
-    accent: "from-emerald-400 to-cyan-500",
+    accent: "from-emerald-600 to-teal-600 dark:from-emerald-400 dark:to-cyan-500",
     github: "https://github.com/Yashvi-167",
     live: "https://github.com/Yashvi-167",
   },
@@ -36,7 +47,7 @@ const projects = [
     tech: ["Next.js", "Prisma", "PostgreSQL", "Recharts"],
     category: "Full Stack",
     highlight: "Role-Based Ops & Payroll Analytics",
-    accent: "from-purple-400 to-indigo-500",
+    accent: "from-purple-600 to-indigo-600 dark:from-purple-400 dark:to-indigo-500",
     github: "https://github.com/Yashvi-167",
     live: "https://github.com/Yashvi-167",
   },
@@ -47,7 +58,7 @@ const projects = [
     tech: ["React", "TypeScript", "Tailwind", "Firebase"],
     category: "Frontend",
     highlight: "Real-Time Budget Telemetry",
-    accent: "from-blue-400 to-violet-500",
+    accent: "from-blue-600 to-violet-600 dark:from-blue-400 dark:to-violet-500",
     github: "https://github.com/Yashvi-167",
     live: "https://github.com/Yashvi-167",
   },
@@ -58,7 +69,7 @@ const projects = [
     tech: ["Next.js", "Stripe", "MongoDB", "Redux"],
     category: "Full Stack",
     highlight: "Stripe Checkout + Custom CMS",
-    accent: "from-pink-400 to-purple-500",
+    accent: "from-pink-600 to-purple-600 dark:from-pink-400 dark:to-purple-500",
     github: "https://github.com/Yashvi-167",
     live: "https://github.com/Yashvi-167",
   },
@@ -82,13 +93,13 @@ export default function Projects() {
           viewport={{ once: true }}
           className="mb-12 text-center"
         >
-          <span className="font-mono text-xs tracking-widest uppercase text-cyan-500 block mb-2">
+          <span className="font-mono text-xs font-semibold tracking-widest uppercase text-sky-700 dark:text-cyan-400 block mb-2">
             03 // WORK
           </span>
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">
             Featured <span className="glow-text">Projects</span>
           </h2>
-          <p className="text-foreground/65 max-w-2xl mx-auto">
+          <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
             Production-ready applications engineered with modern full-stack and AI technologies.
           </p>
         </motion.div>
@@ -101,17 +112,17 @@ export default function Projects() {
               <button
                 key={cat}
                 onClick={() => setFilter(cat)}
-                className={`relative px-6 py-2.5 rounded-full text-sm font-medium transition-colors cursor-pointer ${
+                className={`relative px-6 py-2.5 rounded-full text-sm font-semibold transition-colors cursor-pointer ${
                   active
                     ? "text-white"
-                    : "cyber-card text-foreground/75 hover:text-foreground"
+                    : "cyber-card text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white"
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="activeProjectFilter"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-500 to-purple-600 shadow-[0_0_20px_-2px_rgba(6,182,212,0.5)] -z-10"
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-sky-600 to-purple-600 dark:from-cyan-500 dark:to-purple-600 shadow-[0_6px_20px_-2px_rgba(37,99,235,0.4)] dark:shadow-[0_0_20px_-2px_rgba(6,182,212,0.5)] -z-10"
                   />
                 )}
                 {cat}
@@ -150,16 +161,16 @@ export default function Projects() {
                   />
 
                   <div className="flex justify-between items-start mb-5">
-                    <span className="text-xs font-mono text-cyan-600 dark:text-cyan-300 bg-cyan-500/10 border border-cyan-500/20 px-3 py-1 rounded-full">
+                    <span className="text-xs font-mono font-semibold text-sky-800 dark:text-cyan-300 bg-sky-100 dark:bg-cyan-500/10 border border-sky-200 dark:border-cyan-500/20 px-3 py-1 rounded-full">
                       {project.category}
                     </span>
-                    <div className="flex gap-3">
+                    <div className="flex gap-2.5">
                       <a
                         href={project.github}
                         target="_blank"
                         rel="noreferrer"
                         aria-label={`${project.title} GitHub`}
-                        className="p-2 rounded-full bg-foreground/5 text-foreground/60 hover:text-cyan-400 hover:bg-foreground/10 transition-colors"
+                        className="p-2 rounded-full bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-300 hover:text-sky-700 dark:hover:text-cyan-400 hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
                       >
                         <FaGithub size={17} />
                       </a>
@@ -168,31 +179,31 @@ export default function Projects() {
                         target="_blank"
                         rel="noreferrer"
                         aria-label={`${project.title} Live Demo`}
-                        className="p-2 rounded-full bg-foreground/5 text-foreground/60 hover:text-purple-400 hover:bg-foreground/10 transition-colors"
+                        className="p-2 rounded-full bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-300 hover:text-purple-700 dark:hover:text-purple-400 hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
                       >
                         <ExternalLink size={17} />
                       </a>
                     </div>
                   </div>
 
-                  <h3 className="text-2xl font-bold mb-2 group-hover:text-cyan-500 dark:group-hover:text-cyan-300 transition-colors">
+                  <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-sky-700 dark:group-hover:text-cyan-300 transition-colors">
                     {project.title}
                   </h3>
 
-                  <div className="inline-flex items-center gap-1.5 text-xs font-mono text-purple-500 dark:text-purple-300 mb-4">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-purple-700 dark:text-purple-300 mb-4">
                     <Sparkles size={12} />
                     <span>{project.highlight}</span>
                   </div>
 
-                  <p className="text-sm text-foreground/70 mb-7 flex-grow leading-relaxed">
+                  <p className="text-sm text-slate-700 dark:text-slate-300 mb-7 flex-grow leading-relaxed">
                     {project.description}
                   </p>
 
-                  <ul className="flex flex-wrap gap-2 mt-auto pt-4 border-t border-foreground/10">
+                  <ul className="flex flex-wrap gap-2 mt-auto pt-4 border-t border-slate-200 dark:border-white/10">
                     {project.tech.map((tech) => (
                       <li
                         key={tech}
-                        className="text-xs font-mono px-2.5 py-1 bg-foreground/5 rounded-md border border-foreground/10"
+                        className="text-xs font-mono px-2.5 py-1 bg-slate-100 text-slate-800 border-slate-200 dark:bg-white/5 dark:text-slate-200 rounded-md border dark:border-white/10"
                       >
                         {tech}
                       </li>
